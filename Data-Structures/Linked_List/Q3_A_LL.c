@@ -87,6 +87,40 @@ int main()
 void moveOddItemsToBack(LinkedList *ll)
 {
 	/* add your code here */
+	ListNode *evenTail = NULL, *evenHead = NULL;
+	ListNode *oddTail = NULL, *oddHead = NULL;
+	if(ll == NULL || ll -> head == NULL){
+		return;
+	}
+	ListNode *next;
+	ListNode *cur = ll->head;
+	while (cur != NULL){
+		if ((cur -> item) % 2 == 0){
+			if(evenHead == NULL){
+				evenHead = evenTail = cur;
+			}else{
+				evenTail->next = cur;
+				evenTail = cur;
+			}
+		}else{
+			if(oddHead == NULL){
+				oddHead = oddTail = cur;
+			}else{
+				oddTail -> next = cur;
+				oddTail = cur;
+			}
+		}
+		cur = cur -> next;
+	}
+	if (evenHead != NULL){
+		ll -> head = evenHead;
+		evenTail -> next = oddHead;
+	}else{
+		ll -> head = oddHead;
+	}
+	if (oddTail != NULL){
+		oddTail -> next = NULL;
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
