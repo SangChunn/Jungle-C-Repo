@@ -71,7 +71,7 @@ int main()
 		case 3:
 			printf("The resulting sorted linked list is: ");
 			printList(&ll);
-			removeAllItems(&ll);
+			//removeAllItems(&ll);
 			break;
 		case 0:
 			removeAllItems(&ll);
@@ -91,6 +91,27 @@ int main()
 int insertSortedLL(LinkedList *ll, int item)
 {
 	/* add your code here */
+	if (ll == NULL)
+		return -1;
+	ListNode *cur = ll -> head;
+	int index = 0;
+
+	if (cur == NULL){
+		insertNode(ll, 0, item);
+		return 0;
+	}
+
+	if (item <= cur->item) {
+        insertNode(ll, 0, item);
+        return 0;
+    }
+	
+	while (cur -> next != NULL && cur -> next -> item < item ){
+		cur = cur -> next;
+		index++;
+	}
+	insertNode(ll, index+1, item);
+	return index + 1;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
