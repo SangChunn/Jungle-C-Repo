@@ -38,7 +38,7 @@ int removeNode(LinkedList *ll, int index);
 
 int main()
 {
-	int c, i;
+	int c=-1, i;  // int c; -> int c = -1;
 	LinkedList ll;
 	LinkedList resultFrontList, resultBackList;
 
@@ -103,6 +103,46 @@ int main()
 void frontBackSplitLinkedList(LinkedList *ll, LinkedList *resultFrontList, LinkedList *resultBackList)
 {
 	/* add your code here */
+	if (ll == NULL || ll -> head == NULL) return;
+
+	ListNode *frontHead = NULL, *frontTail = NULL;
+	ListNode *backHead = NULL, *backTail = NULL;
+	ListNode *next;
+	ListNode *cur = ll -> head;
+
+	int n = ll -> size;
+	int count = 0;
+	int frontCount = (n+1) / 2;
+
+	while (cur != NULL){
+		next = cur->next;
+		cur -> next = NULL;
+		if (count < frontCount){
+			if (frontHead == NULL){
+				frontHead = frontTail = cur;
+			}else{
+				frontTail -> next = cur;
+				frontTail = cur; 
+			}
+			cur = next;
+		}else{
+			if (backHead == NULL){
+				backHead = backTail = cur;
+			}else{
+				backTail -> next = cur;
+				backTail = cur;
+			}
+			cur = next;
+		}
+		count++;
+	}
+	resultFrontList->head = frontHead;
+    resultFrontList->size = frontCount;
+    resultBackList->head = backHead;
+    resultBackList->size = n - frontCount;
+
+    ll->head = NULL;
+    ll->size = 0;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
