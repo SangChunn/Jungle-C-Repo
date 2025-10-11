@@ -117,11 +117,25 @@ int main()
 void createQueueFromLinkedList(LinkedList *ll, Queue *q)
 {
 	/* add your code here */
+	ListNode *temp = ll -> head;
+	while(temp != NULL){
+		enqueue(q, temp -> item);
+		temp = temp -> next;
+	}
 }
 
 void removeOddValues(Queue *q)
 {
 	/* add your code here */
+	int size = q -> ll.size;
+	int val;
+	
+	for (int i=0; i<size; i++){
+		val = dequeue(q);
+		if (val % 2 == 0){
+			enqueue(q, val);
+		}
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////////////
