@@ -58,7 +58,7 @@ void removeAllItems(LinkedList *ll);
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-
+#if 0
 int main()
 {
     int c, value;
@@ -107,12 +107,22 @@ int main()
 
     return 0;
 }
-
+#endif 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-void reverse(Queue *q)
-{
-/* add your code here */
+void reverse(Queue *q){
+	/* add your code here */
+	Stack temp;
+	temp.ll.head = NULL;
+	temp.ll.size = 0;
+	temp.ll.tail = NULL;
+	while (!isEmptyQueue(q)){
+		push(&temp, dequeue(q));
+	}
+	while (!isEmptyStack(&temp)){
+		enqueue(q, pop(&temp));
+	}
+	return;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
