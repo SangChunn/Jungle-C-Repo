@@ -46,7 +46,7 @@ int removeNode(LinkedList *ll, int index);
 void removeAllItems(LinkedList *ll);
 
 //////////////////////////////////////////////////////////////////////////////////////
-
+#if 0
 int main()
 {
     int c, value;
@@ -98,12 +98,30 @@ int main()
 
     return 0;
 }
-
+#endif
 /////////////////////////////////////////////////////////////////////////////////
 
 int isStackPairwiseConsecutive(Stack *s)
 {
   /* add your code here */
+	Stack temp;
+  
+  	temp.ll.head = NULL;
+  	temp.ll.size = 0;
+  	temp.ll.tail = NULL; 
+
+	if (s -> ll.size % 2 != 0) return 0;
+
+	while(!isEmptyStack(s)){
+		int val = pop(s);
+		push(&temp, val);
+	}
+	while (!isEmptyStack(&temp)){
+		int a = pop(&temp);
+			int b = pop(&temp);
+		if (abs(a-b) != 1) return 0;
+	}
+	return 1;
 }
 
 //////////////////////////////////////////////////////////////////////////////////

@@ -47,7 +47,7 @@ int removeNode(LinkedList *ll, int index);
 void removeAllItems(LinkedList *ll);
 
 //////////////////////////// main() //////////////////////////////////////////////
-
+#if 0
 int main()
 {
 	int c, i;
@@ -110,8 +110,7 @@ int main()
 
 	return 0;
 }
-
-
+#endif
 //////////////////////////////////////////////////////////////////////////////////
 
 void createQueueFromLinkedList(LinkedList *ll, Queue *q)

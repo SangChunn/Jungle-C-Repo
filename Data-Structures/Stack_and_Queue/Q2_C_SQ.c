@@ -47,7 +47,7 @@ int removeNode(LinkedList *ll, int index);
 void removeAllItems(LinkedList *ll);
 
 //////////////////////////// main() //////////////////////////////////////////////
-
+#if 0
 int main()
 {
 	int c, i;
@@ -108,17 +108,32 @@ int main()
 	return 0;
 }
 
-
+#endif
 //////////////////////////////////////////////////////////////////////////////////
 
 void createStackFromLinkedList(LinkedList *ll, Stack *s)
 {
     /* add your code here */
+	ListNode *temp = ll -> head;
+	while (temp != NULL){
+		push(s, temp->item);
+		temp = temp -> next;
+	}
 }
 
 void removeEvenValues(Stack *s)
 {
 	/* add your code here */
+	Stack temp = {0}; 
+
+    while (!isEmptyStack(s)) {
+        int val = pop(s);
+        if (val % 2 != 0) push(&temp, val); 
+    }
+
+    while (!isEmptyStack(&temp)) {
+        push(s, pop(&temp));
+    }
 }
 
 //////////////////////////////////////////////////////////////////////////////////
