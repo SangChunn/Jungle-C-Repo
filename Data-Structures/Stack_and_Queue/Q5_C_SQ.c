@@ -47,7 +47,7 @@ int insertNode(LinkedList *ll, int index, int value);
 int removeNode(LinkedList *ll, int index);
 
 //////////////////////////// main() //////////////////////////////////////////////
-
+#if 0
 int main()
 {
 	int c, i;
@@ -104,12 +104,17 @@ int main()
 
 	return 0;
 }
-
+#endif
 ////////////////////////////////////////////////////////////
 
 void recursiveReverse(Queue *q)
 {
 /* add your code here */
+	int temp;
+	if (q -> ll.head == NULL) return;
+	temp = dequeue(q);
+	recursiveReverse(q);
+	enqueue(q, temp);
 }
 
 //////////////////////////////////////////////////////////////////
