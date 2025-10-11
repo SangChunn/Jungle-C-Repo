@@ -112,14 +112,17 @@ int isStackPairwiseConsecutive(Stack *s)
 
 	if (s -> ll.size % 2 != 0) return 0;
 
-	while(!isEmptyStack(s)){
-		int val = pop(s);
+	int val = pop(s);
+	while (val != INT_MIN){
 		push(&temp, val);
+		val = pop(s);
 	}
-	while (!isEmptyStack(&temp)){
-		int a = pop(&temp);
-			int b = pop(&temp);
+	int a = pop(&temp);
+	int b = pop(&temp);
+	while (a != INT_MIN && b != INT_MIN){
 		if (abs(a-b) != 1) return 0;
+		a = pop(&temp);
+		b = pop(&temp);
 	}
 	return 1;
 }
