@@ -49,7 +49,7 @@ int insertNode(LinkedList *ll, int index, int value);
 int removeNode(LinkedList *ll, int index);
 
 //////////////////////////// main() //////////////////////////////////////////////
-
+#if 0
 int main()
 {
 	char ch, str[256];
@@ -100,11 +100,36 @@ int main()
 
 	return 0;
 }
-
+#endif
 ////////////////////////////////////////////////////////////
 int balanced(char *expression)
 {
 /* add your code here */
+	Stack s;
+	s.ll.head = NULL;
+	s.ll.size = 0;
+	for (int i = 0; expression[i] != '\0'; i++){
+		char ch = expression[i];
+		if (ch == '{' || ch == '[' || ch == '('){
+			push(&s, ch);
+		}
+		else{
+			if (ch == '}' || ch == ']' || ch == ')'){
+				if(isEmptyStack(&s)){
+					return 1;
+				}
+				char top = peek(&s);
+				if ((ch == ')' && top == '(') ||
+					(ch == '}' && top == '{') ||
+					(ch == ']' && top == '[')){
+						pop(&s);
+				}else{
+					return 1;
+				}
+			}
+		}
+	}
+	if (isEmptyStack(&s)) return 0; else return 1;
 }
 
 ////////////////////////////////////////////////////////////
