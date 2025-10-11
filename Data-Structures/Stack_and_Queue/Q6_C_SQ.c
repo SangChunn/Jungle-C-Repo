@@ -48,7 +48,7 @@ int insertNode(LinkedList *ll, int index, int value);
 int removeNode(LinkedList *ll, int index);
 
 //////////////////////////// main() //////////////////////////////////////////////
-
+#if 0
 int main()
 {
 	int c, i;
@@ -106,12 +106,15 @@ int main()
 
 	return 0;
 }
-
+#endif
 ////////////////////////////////////////////////////////////
 
 void removeUntil(Stack *s, int value)
 {
 /* add your code here */
+	while(!isEmptyStack(s) && peek(s) != value){
+		pop(s);
+	}
 }
 
 //////////////////////////////////////////////////////////////////////////////////
