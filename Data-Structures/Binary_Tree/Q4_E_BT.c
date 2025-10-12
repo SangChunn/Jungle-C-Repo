@@ -47,7 +47,7 @@ void printTree(BTNode *node);
 void removeAll(BTNode **node);
 
 ///////////////////////////// main() /////////////////////////////////////////////
-
+#if 0
 int main()
 {
     char e;
@@ -97,13 +97,20 @@ int main()
     }
     return 0;
 }
-
+#endif
 //////////////////////////////////////////////////////////////////////////////////
 
 int sumOfOddNodes(BTNode *node)
 
 {
     /* add your code here */
+    if (node == NULL) return 0;
+    else if(node -> item % 2 != 0){
+        return sumOfOddNodes(node -> left) + sumOfOddNodes(node -> right) + node -> item;
+    }
+    else{
+        return sumOfOddNodes(node -> left) + sumOfOddNodes(node -> right);
+    }
 }
 
 //////////////////////////////////////////////////////////////////////////////////
