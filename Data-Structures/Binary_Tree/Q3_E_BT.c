@@ -45,7 +45,7 @@ void printTree(BTNode *node);
 void removeAll(BTNode **node);
 
 ///////////////////////////// main() /////////////////////////////////////////////
-
+#if 0
 int main()
 {
     char e;
@@ -95,13 +95,20 @@ int main()
     }
     return 0;
 }
-
+#endif 
 //////////////////////////////////////////////////////////////////////////////////
 
 int countOneChildNodes(BTNode *node)
 
 {
     /* add your code here */
+    if (node == NULL) return 0;
+    else if((node -> left == NULL && node -> right != NULL) || (node -> left != NULL && node -> right == NULL)){
+        return countOneChildNodes(node -> left) + countOneChildNodes(node->right) + 1;
+    }
+    else{
+        return countOneChildNodes(node -> left) + countOneChildNodes(node->right);
+    }
 }
 
 ///////////////////////////////////////////////////////////////////////////////////
