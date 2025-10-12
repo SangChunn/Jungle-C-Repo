@@ -42,7 +42,7 @@ void printTree(BTNode *node);
 void removeAll(BTNode **node);
 
 ///////////////////////////// main() /////////////////////////////////////////////
-
+#if 0
 int main()
 {
     int c;
@@ -91,13 +91,19 @@ int main()
 
     return 0;
 }
-
+#endif  
 //////////////////////////////////////////////////////////////////////////////////
 
 int maxHeight(BTNode *node)
 
 {
     /* add your code here */
+    if (node == NULL) return -1;
+    else{
+        int LH = maxHeight(node -> left);
+        int RH = maxHeight(node -> right);
+        return (LH > RH ? LH : RH) + 1;
+    }
 }
 
 ///////////////////////////////////////////////////////////////////////////////////

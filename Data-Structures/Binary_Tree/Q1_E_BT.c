@@ -42,7 +42,7 @@ void printTree(BTNode *node);
 void removeAll(BTNode **node);
 
 ///////////////////////////// main() /////////////////////////////////////////////
-
+#if 0
 int main()
 {
     int c, s;
@@ -69,7 +69,7 @@ int main()
             case 1:
                 removeAll(&root1);
                 printf("Creating tree1:\n");
-                root1 = createTree();
+                root1 = createTree(); 
                 printf("The resulting tree1 is: ");
                 printTree(root1);
                 printf("\n");
@@ -110,13 +110,21 @@ int main()
     }
     return 0;
 }
-
+#endif
 //////////////////////////////////////////////////////////////////////////////////
 
 int identical(BTNode *tree1, BTNode *tree2)
 
 {
    /* add your code here */
+   if (tree1 == NULL && tree2 == NULL) return 1;
+   if (tree1 == NULL || tree2 == NULL) return 0;
+
+   if(tree1 -> item == tree2 -> item){
+    return identical(tree1 -> left, tree2 -> left) && identical(tree1 -> right, tree2 -> right);
+   }
+   else return 0;
+   
 }
 
 /////////////////////////////////////////////////////////////////////////////////
