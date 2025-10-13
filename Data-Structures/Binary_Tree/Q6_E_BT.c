@@ -47,7 +47,7 @@ void printTree(BTNode *node);
 void removeAll(BTNode **node);
 
 ///////////////////////////// main() /////////////////////////////////////////////
-
+#if 0
 int main()
 {
     char e;
@@ -100,12 +100,18 @@ int main()
     }
     return 0;
 }
-
+#endif
 //////////////////////////////////////////////////////////////////////////////////
 
 void printSmallerValues(BTNode *node, int m)
 {
 	/* add your code here */
+    if(node == NULL) return;
+    if (node -> item < m){
+        printf("%d ", node -> item);
+    }
+    printSmallerValues(node -> left, m);
+    printSmallerValues(node -> right, m);
 }
 
 //////////////////////////////////////////////////////////////////////////////////
