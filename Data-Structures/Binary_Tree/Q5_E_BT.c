@@ -47,7 +47,7 @@ void printTree(BTNode *node);
 void removeAll(BTNode **node);
 
 ///////////////////////////// main() /////////////////////////////////////////////
-
+#if 0
 int main()
 {
     char e;
@@ -100,12 +100,21 @@ int main()
     }
     return 0;
 }
-
+#endif
 //////////////////////////////////////////////////////////////////////////////////
 
 void mirrorTree(BTNode *node)
 {
 	/* add your code here */
+    if (node == NULL) return;
+    else{
+        BTNode *temp;
+        temp = node -> left;
+        node -> left = node -> right;
+        node -> right = temp;
+        mirrorTree(node -> left);
+        mirrorTree(node -> right);
+    }
 }
 
 //////////////////////////////////////////////////////////////////////////////////
