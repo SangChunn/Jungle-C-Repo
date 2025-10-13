@@ -44,7 +44,7 @@ int isEmpty(QueueNode *head);
 void removeAll(BSTNode **node);
 
 ///////////////////////////// main() /////////////////////////////////////////////
-
+#if 0
 int main()
 {
 	int c, i;
@@ -88,13 +88,26 @@ int main()
 
 	return 0;
 }
-
+#endif 
 //////////////////////////////////////////////////////////////////////////////////
 
 void levelOrderTraversal(BSTNode* root)
 {
-
     /* add your code here */
+	if (root == NULL) return;
+	QueueNode *head =  NULL;
+	QueueNode *tail = NULL;
+	enqueue(&head, &tail, root);
+	while(!isEmpty(head)){
+		BSTNode *cur = dequeue(&head, &tail);
+		printf("%d ", cur -> item);
+		if (cur -> left != NULL){
+			enqueue(&head, &tail, cur -> left);
+		}
+		if (cur -> right != NULL){
+			enqueue(&head, &tail, cur -> right);
+		}
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////
