@@ -47,7 +47,7 @@ void printTree(BTNode *node);
 void removeAll(BTNode **node);
 
 ///////////////////////////// main() /////////////////////////////////////////////
-
+#if 0
 int main()
 {
     char e;
@@ -97,12 +97,21 @@ int main()
     }
     return 0;
 }
-
+#endif
 //////////////////////////////////////////////////////////////////////////////////
 
 int hasGreatGrandchild(BTNode *node)
 {
 	/* add your code here */
+    if (node == NULL) return -1;
+    int leftDepth = hasGreatGrandchild(node -> left);
+    int rightDepth = hasGreatGrandchild(node -> right);
+    int depth = (leftDepth > rightDepth ? leftDepth : rightDepth) + 1; 
+    
+    if (depth >= 3){
+        printf("%d ", node -> item);
+    }
+    return depth;
 }
 
 //////////////////////////////////////////////////////////////////////////////////
