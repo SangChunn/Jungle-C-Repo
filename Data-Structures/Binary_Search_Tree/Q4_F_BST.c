@@ -42,7 +42,7 @@ int isEmpty(Stack *s);
 void removeAll(BSTNode **node);
 
 ///////////////////////////// main() /////////////////////////////////////////////
-
+#if 0
 int main()
 {
 	int c, i;
@@ -86,12 +86,44 @@ int main()
 
 	return 0;
 }
-
+#endif 
 //////////////////////////////////////////////////////////////////////////////////
 
 void postOrderIterativeS1(BSTNode *root)
 {
 	 /* add your code here */
+	if(root == NULL) return;
+	BSTNode *prev = NULL;
+	Stack s;
+	s.top = NULL;
+	push(&s, root);
+	while (!isEmpty(&s))
+	{
+		BSTNode *cur = peek(&s);
+		if (prev == NULL || (prev != cur -> left && prev != cur -> right)){
+			if (cur -> left != NULL)
+				push(&s, cur -> left);
+			else if (cur -> right != NULL)
+				push(&s, cur -> right);
+			else{
+				pop(&s);
+				printf("%d ", cur -> item);
+			}
+		}
+		else if (prev == cur -> left){
+			if (cur -> right != NULL)
+				push(&s, cur -> right);
+			else{
+				pop(&s);
+				printf("%d ", cur -> item);
+			}
+		}
+		else if (prev == cur -> right){
+				pop(&s);
+				printf("%d ", cur -> item);
+			}
+	prev = cur;
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////

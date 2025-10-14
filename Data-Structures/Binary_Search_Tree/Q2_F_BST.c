@@ -41,7 +41,7 @@ int isEmpty(Stack *s);
 void removeAll(BSTNode **node);
 
 ///////////////////////////// main() /////////////////////////////////////////////
-
+#if 0
 int main()
 {
 	int c, i;
@@ -85,19 +85,32 @@ int main()
 
 	return 0;
 }
-
+#endif
 //////////////////////////////////////////////////////////////////////////////////
 
 void inOrderTraversal(BSTNode *root)
 {
 	 /* add your code here */
+	if (root == NULL) return;
+	Stack s;
+	s.top = NULL;
+	BSTNode *cur = root;
+	while (cur != NULL || !isEmpty(&s)){
+		while (cur != NULL){
+			push(&s, cur);
+			cur = cur -> left;
+		}
+		cur = pop(&s);
+		printf("%d ", cur -> item);
+		cur = cur -> right;
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////
 
 void insertBSTNode(BSTNode **node, int value){
 	if (*node == NULL)
-	{
+	{  
 		*node = malloc(sizeof(BSTNode));
 
 		if (*node != NULL) {
