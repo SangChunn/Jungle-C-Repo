@@ -121,6 +121,38 @@ void postOrderIterativeS2(BSTNode *root)
 BSTNode* removeNodeFromTree(BSTNode *root, int value)
 {
 	/* add your code here */
+	if (root == NULL) return NULL;
+	if (value < root -> item){
+		root -> left = removeNodeFromTree(root -> left, value);
+	}
+	else if(value > root -> item){
+		root -> right = removeNodeFromTree(root -> right, value);
+	}
+	else{
+		if(root -> left == NULL && root -> right == NULL){
+			free(root);
+			return NULL;
+		}
+		else if(root -> left == NULL){
+			BSTNode *temp = root -> right;
+			free(root);
+			return temp;
+		}
+		else if(root -> right == NULL){
+			BSTNode *temp = root -> left;
+			free(root);
+			return temp;
+		}
+		else{
+			BSTNode *minNode = root -> right;
+			while (minNode -> left != NULL){
+				minNode = minNode -> left;
+			}
+			root -> item = minNode -> item;
+			root -> right = removeNodeFromTree(root -> right, minNode -> item);
+		}
+	}
+
 }
 ///////////////////////////////////////////////////////////////////////////////
 
